@@ -291,6 +291,7 @@ MonoBehaviour:
   greenPrefab: {fileID: 2325779454276527215, guid: 0259f8ee88347c742b2c5604b7f6da13, type: 3}
   yellowPrefab: {fileID: 2943703756464081004, guid: 14415ae30881d6643a0c9d395c449038, type: 3}
   ballPrefab: {fileID: 5445031779729371396, guid: edbf5b17dbc115441a9d3d5d05b0d6d8, type: 3}
+  movingYellowPrefab: {fileID: 2943703756464081004, guid: c151ac88c23c8924db2dd9532b616f57, type: 3}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
