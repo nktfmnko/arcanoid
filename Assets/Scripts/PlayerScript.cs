@@ -32,6 +32,7 @@ public class PlayerScript : MonoBehaviour
     public GameObject yellowPrefab;
     public GameObject ballPrefab;
     public GameObject movingYellowPrefab;
+    public GameObject movingBluePrefab;
 
 
     void Start()
@@ -195,6 +196,7 @@ public class PlayerScript : MonoBehaviour
         var yMax = Camera.main.orthographicSize * 0.8f;
         var xMax = Camera.main.orthographicSize * Camera.main.aspect * 0.85f;
         CreateBlocks(bluePrefab, xMax, yMax, level, 8);
+        CreateBlocks(movingBluePrefab, xMax, yMax, level, 2);
         CreateBlocks(redPrefab, xMax, yMax, 1 + level, 10);
         CreateBlocks(greenPrefab, xMax, yMax, 1 + level, 12);
         CreateBlocks(yellowPrefab, xMax, yMax, 2 + level, 15);
