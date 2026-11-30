@@ -33,6 +33,9 @@ public class PlayerScript : MonoBehaviour
     public GameObject yellowPrefab;
     public GameObject ballPrefab;
     public GameObject movingYellowPrefab;
+    [SerializeField] private Collider2D leftWall;
+    [SerializeField] private Collider2D rightWall;
+    [SerializeField] private Collider2D topWall;
 
 
     void Start()
@@ -166,20 +169,30 @@ public class PlayerScript : MonoBehaviour
             levelCompletionCheck = StartCoroutine(BlockDestroyedCoroutine());
     }
 
-    void CreateBlocks(GameObject prefab, float xMax, float yMax, int count, int maxCount)
+    void CreateBlocks(GameObject prefab, Rect spawnArea, int count, int maxCount)
     {
+        var box = prefab.GetComponent<BoxCollider2D>();
+        Vector2 scale = prefab.transform.localScale;
+        Vector2 size = Vector2.Scale(box.size, new Vector2(Mathf.Abs(scale.x), Mathf.Abs(scale.y)));
+        Vector2 offset = Vector2.Scale(box.offset, scale);
+        Vector2 halfSize = size * 0.5f;
+        float minX = spawnArea.xMin + halfSize.x - offset.x;
+        float maxX = spawnArea.xMax - halfSize.x - offset.x;
+        float maxY = spawnArea.yMax - halfSize.y - offset.y;
+        if (minX > maxX || spawnArea.yMin > maxY)
+            return;
+
         if (count > maxCount)
             count = maxCount;
         for (int i = 0; i < count; i++)
             for (int k = 0; k < 20; k++)
             {
-                var obj = Instantiate(prefab,
-                new Vector3((Random.value * 2 - 1) * xMax,
-                Random.value * yMax, 0),
-                Quaternion.identity);
-                if (obj.GetComponent<Collider2D>().Overlap(contactFilter.NoFilter(), colliders) == 0)
-                    break;
-                Destroy(obj);
+                var position = new Vector2(Random.Range(minX, maxX), Random.Range(spawnArea.yMin, maxY));
+                if (Physics2D.OverlapBox(position + offset, size, 0f, contactFilter.NoFilter(), colliders) != 0)
+                    continue;
+
+                Instantiate(prefab, position, Quaternion.identity);
+                break;
             }
     }
 
@@ -200,13 +213,17 @@ public class PlayerScript : MonoBehaviour
     void StartLevel()
     {
         SetBackground();
-        var yMax = Camera.main.orthographicSize * 0.8f;
-        var xMax = Camera.main.orthographicSize * Camera.main.aspect * 0.85f;
-        CreateBlocks(bluePrefab, xMax, yMax, level, 8);
-        CreateBlocks(redPrefab, xMax, yMax, 1 + level, 10);
-        CreateBlocks(greenPrefab, xMax, yMax, 1 + level, 12);
-        CreateBlocks(yellowPrefab, xMax, yMax, 2 + level, 15);
-        CreateBlocks(movingYellowPrefab, xMax, yMax, level, 3);
+        const float wallClearance = 0.1f;
+        var spawnArea = Rect.MinMaxRect(
+            leftWall.bounds.max.x + wallClearance,
+            0f,
+            rightWall.bounds.min.x - wallClearance,
+            topWall.bounds.min.y - wallClearance);
+        CreateBlocks(bluePrefab, spawnArea, level, 8);
+        CreateBlocks(redPrefab, spawnArea, 1 + level, 10);
+        CreateBlocks(greenPrefab, spawnArea, 1 + level, 12);
+        CreateBlocks(yellowPrefab, spawnArea, 2 + level, 15);
+        CreateBlocks(movingYellowPrefab, spawnArea, level, 3);
         CreateBalls();
     }
     void SetBackground()
