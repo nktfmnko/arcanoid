@@ -9,7 +9,9 @@ public class BlockScript : MonoBehaviour
     Text textComponent;
     public int hitsToDestroy;
     public int points;
+    [SerializeField] private GameObject bonusPrefab;
     PlayerScript playerScript;
+    private bool destroyed;
 
     public bool isMoving = false;
     public float moveSpeed = 2f;
@@ -45,9 +47,19 @@ public class BlockScript : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Ball"))
         {
+            if (destroyed)
+                return;
+
             hitsToDestroy--;
             if (hitsToDestroy <= 0)
             {
+                destroyed = true;
+                if (bonusPrefab != null)
+                {
+                    var bonus = Instantiate(bonusPrefab, transform.position, Quaternion.identity);
+                    bonus.AddComponent<BonusBase>().Initialize(playerScript);
+                }
+
                 Destroy(gameObject);
                 playerScript.BlockDestroyed(points);
             }

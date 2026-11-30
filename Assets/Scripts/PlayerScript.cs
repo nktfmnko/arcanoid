@@ -17,6 +17,7 @@ public class PlayerScript : MonoBehaviour
 
     AudioSource audioSrc;
     public AudioClip pointSound;
+    private Coroutine levelCompletionCheck;
 
     int requiredPointsToBall
     {
@@ -123,12 +124,18 @@ public class PlayerScript : MonoBehaviour
     IEnumerator BlockDestroyedCoroutine()
     {
         yield return new WaitForSeconds(0.1f);
-        if (GameObject.FindGameObjectsWithTag("Block").Length == 0)
+        if (GameObject.FindWithTag("Block") != null)
         {
-            if (level < maxLevel)
-                gameData.level++;
-            SceneManager.LoadScene("MainScene");
+            levelCompletionCheck = null;
+            yield break;
         }
+
+        while (GameObject.FindWithTag("Bonus") != null)
+            yield return null;
+
+        if (level < maxLevel)
+            gameData.level++;
+        SceneManager.LoadScene("MainScene");
     }
 
     IEnumerator BlockDestroyedCoroutine2()
@@ -155,7 +162,8 @@ public class PlayerScript : MonoBehaviour
                 StartCoroutine(BlockDestroyedCoroutine2());
         }
 
-        StartCoroutine(BlockDestroyedCoroutine());
+        if (levelCompletionCheck == null)
+            levelCompletionCheck = StartCoroutine(BlockDestroyedCoroutine());
     }
 
     void CreateBlocks(GameObject prefab, float xMax, float yMax, int count, int maxCount)

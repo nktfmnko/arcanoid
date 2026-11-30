@@ -801,7 +801,7 @@ GameObject:
   - component: {fileID: 1364854556}
   - component: {fileID: 1364854558}
   - component: {fileID: 1364854557}
-  m_Layer: 8
+  m_Layer: 13
   m_Name: Bottom Wall
   m_TagString: Wall
   m_Icon: {fileID: 0}
