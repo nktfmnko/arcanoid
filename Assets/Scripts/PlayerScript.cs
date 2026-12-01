@@ -24,7 +24,7 @@ public class PlayerScript : MonoBehaviour
         get { return 400 + (level - 1) * 20; }
     }
 
-    [Range(1, maxLevel)]
+    [Range(1, maxLevel)]    
     public int level = 1;
     public float ballVelocityMult = 0.02f;
     public GameObject bluePrefab;
@@ -33,6 +33,8 @@ public class PlayerScript : MonoBehaviour
     public GameObject yellowPrefab;
     public GameObject ballPrefab;
     public GameObject movingYellowPrefab;
+    public GameObject movingBluePrefab;
+
     [SerializeField] private Collider2D leftWall;
     [SerializeField] private Collider2D rightWall;
     [SerializeField] private Collider2D topWall;
@@ -213,6 +215,7 @@ public class PlayerScript : MonoBehaviour
     void StartLevel()
     {
         SetBackground();
+        SetBackground();
         const float wallClearance = 0.1f;
         var spawnArea = Rect.MinMaxRect(
             leftWall.bounds.max.x + wallClearance,
@@ -220,11 +223,12 @@ public class PlayerScript : MonoBehaviour
             rightWall.bounds.min.x - wallClearance,
             topWall.bounds.min.y - wallClearance);
         CreateBlocks(bluePrefab, spawnArea, level, 8);
+        CreateBlocks(movingBluePrefab, spawnArea, level, 2);
         CreateBlocks(redPrefab, spawnArea, 1 + level, 10);
         CreateBlocks(greenPrefab, spawnArea, 1 + level, 12);
         CreateBlocks(yellowPrefab, spawnArea, 2 + level, 15);
         CreateBlocks(movingYellowPrefab, spawnArea, level, 3);
-        CreateBalls();
+        CreateBalls();       
     }
     void SetBackground()
     {

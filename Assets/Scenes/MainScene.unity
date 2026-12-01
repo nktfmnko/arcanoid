@@ -295,6 +295,7 @@ MonoBehaviour:
   leftWall: {fileID: 1636215810}
   rightWall: {fileID: 980293803}
   topWall: {fileID: 1485550851}
+  movingBluePrefab: {fileID: 7516661920285757727, guid: e4460ded4e23c45418abcdd0ba09215e, type: 3}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
