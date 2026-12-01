@@ -129,6 +129,7 @@ MonoBehaviour:
   textObject: {fileID: 1291619005943375340}
   hitsToDestroy: 2
   points: 20
+  bonusPrefab: {fileID: 5445031779729371396, guid: 515ebc2896d3491ab847c04537373502, type: 3}
 --- !u!212 &5296754247433962248
 SpriteRenderer:
   m_ObjectHideFlags: 0
