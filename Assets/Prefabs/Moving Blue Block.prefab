@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5939772073061837364}
   - component: {fileID: 5853874711366298083}
   - component: {fileID: 5338731565488753710}
-  m_Layer: 12
+  m_Layer: 14
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -116,7 +116,7 @@ GameObject:
   - component: {fileID: 5560170617844273502}
   - component: {fileID: 8174540243172577622}
   - component: {fileID: 7226993607269034835}
-  m_Layer: 12
+  m_Layer: 14
   m_Name: Moving Blue Block
   m_TagString: Wall
   m_Icon: {fileID: 0}
@@ -154,6 +154,7 @@ MonoBehaviour:
   textObject: {fileID: 0}
   hitsToDestroy: 30
   points: 100
+  bonusPrefab: {fileID: 0}
   isMoving: 0
   moveSpeed: 2
 --- !u!212 &989359519739438842
@@ -311,5 +312,6 @@ MonoBehaviour:
   textObject: {fileID: 0}
   hitsToDestroy: 30
   points: 100
+  bonusPrefab: {fileID: 0}
   isMoving: 0
   moveSpeed: 2
